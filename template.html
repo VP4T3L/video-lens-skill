@@ -2075,7 +2075,7 @@
 
       function onDrag(e) {
         var pct = (e.clientX / window.innerWidth) * 100;
-        pct = Math.min(Math.max(pct, 20), maxVideoSplit());
+        pct = Math.min(Math.max(pct, 5), maxVideoSplit());
         document.documentElement.style.setProperty('--left-w', pct + '%');
       }
 
