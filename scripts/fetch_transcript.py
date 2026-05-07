@@ -104,10 +104,16 @@ def main():
                 transcript_obj = next(iter(tlist))
             print(f'LANG_WARN: Requested language "{lang_pref}" not available; using {transcript_obj.language_code}')
     else:
+        # Prefer English, then any non-translated, then anything
         for t in tlist:
-            if not getattr(t, "is_translation", False):
+            if t.language_code.startswith("en") and not getattr(t, "is_translation", False):
                 transcript_obj = t
                 break
+        if transcript_obj is None:
+            for t in tlist:
+                if not getattr(t, "is_translation", False):
+                    transcript_obj = t
+                    break
         if transcript_obj is None:
             transcript_obj = next(iter(tlist))
 
