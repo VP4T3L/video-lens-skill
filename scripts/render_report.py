@@ -14,6 +14,8 @@ import pathlib
 import re
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 EXPECTED_KEYS = {
     "VIDEO_ID", "VIDEO_TITLE", "VIDEO_URL", "META_LINE", "SUMMARY",
     "KEY_POINTS", "TAKEAWAY", "OUTLINE", "DESCRIPTION_SECTION",
