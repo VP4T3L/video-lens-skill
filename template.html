@@ -1324,8 +1324,8 @@
       var rawPath = window.location.pathname;
       var dir = decodeURIComponent(rawPath.replace(/\/[^/]+$/, ''));
       var file = rawPath.replace(/.*\//, '');
-      var localUrl = 'http://localhost:8765/' + file;
-      var cmd = 'python3 -m http.server 8765 --directory "' + dir.replace(/"/g, '\\"') + '"';
+      var localUrl = 'http://localhost:9000/' + file;
+      var cmd = 'python3 -m http.server 9000 --directory "' + dir.replace(/"/g, '\\"') + '"';
 
       function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -1383,7 +1383,7 @@
         '</div>' +
         '</div>' +
         '<a id="fl-open" href="' + esc(localUrl) + '" style="display:flex;align-items:center;justify-content:center;padding:11px 16px;background:var(--left-link);color:#fff;text-decoration:none;border-radius:8px;font-size:13px;font-weight:500;opacity:0.3;pointer-events:none;transition:opacity 0.25s ease;">' +
-        'Open localhost:8765 \u2197' +
+        'Open localhost:9000 \u2197' +
         '</a>' +
         '<div id="fl-cd" style="text-align:center;font-size:11px;color:var(--left-meta);min-height:18px;display:flex;align-items:center;justify-content:center;gap:8px;"></div>' +
         '</div>' +
@@ -1455,7 +1455,7 @@
       }
 
       function checkServer() {
-        fetch('http://localhost:8765/', { mode: 'no-cors', cache: 'no-store' })
+        fetch('http://localhost:9000/', { mode: 'no-cors', cache: 'no-store' })
           .then(function () {
             if (serverUp) return;
             serverUp = true;

@@ -48,7 +48,7 @@ https://www.youtube.com/watch?v=VIDEO_ID summarize this
 VIDEO_ID in Spanish
 ```
 
-The report saves to `~/Downloads/` and opens at `http://localhost:8765/`.
+The report saves to `~/Downloads/` and opens at `http://localhost:9000/`.
 
 ---
 
@@ -73,7 +73,7 @@ scripts/
   fetch_metadata.py   # yt-dlp: chapters, description
   fetch_comments.py   # top YouTube comments
   render_report.py    # fills {{KEY}} placeholders in the template
-  serve_report.sh     # starts localhost:8765 and opens browser
+  serve_report.sh     # starts localhost:9000 and opens browser
 install.sh            # copies the above into ~/.claude/skills/video-lens
 ```
 
