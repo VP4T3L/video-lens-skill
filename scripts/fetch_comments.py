@@ -8,8 +8,17 @@ Extracts the top-voted comments (default 20). Outputs prefixed lines:
     YTDLP_COMMENTS_ERROR: <msg>   (on failure — non-fatal)
 """
 import json
+import shutil
 import subprocess
 import sys
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+def _ytdlp_cmd():
+    if shutil.which("yt-dlp"):
+        return ["yt-dlp"]
+    return [sys.executable, "-m", "yt_dlp"]
 
 
 def main():
@@ -25,8 +34,10 @@ def main():
     try:
         result = subprocess.run(
             [
-                "yt-dlp", "--skip-download", "--quiet", "--no-warnings",
+                *_ytdlp_cmd(), "--skip-download", "--quiet", "--no-warnings",
                 "--no-check-formats", "--write-comments",
+                "--extractor-args",
+                f"youtube:comment_sort=top;max_comments={max_comments},all,all,0",
                 "--dump-json", url,
             ],
             capture_output=True, text=True, timeout=90,

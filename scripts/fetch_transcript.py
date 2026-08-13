@@ -9,6 +9,8 @@ import re
 import sys
 import urllib.request
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 
 def _fetch_html_metadata(video_id):
     try:

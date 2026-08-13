@@ -7,8 +7,17 @@ import argparse
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+def _ytdlp_cmd():
+    if shutil.which("yt-dlp"):
+        return ["yt-dlp"]
+    return [sys.executable, "-m", "yt_dlp"]
 
 
 def _linkify(line):
@@ -58,7 +67,7 @@ def main():
 
     try:
         result = subprocess.run(
-            ["yt-dlp", "--skip-download", "--quiet", "--no-warnings",
+            [*_ytdlp_cmd(), "--skip-download", "--quiet", "--no-warnings",
              "--no-check-formats", "--dump-json", url],
             capture_output=True, text=True, timeout=60,
         )
